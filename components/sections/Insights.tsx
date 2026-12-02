@@ -3,7 +3,25 @@ import { ArrowRight } from "lucide-react";
 import { StaggerContainer, StaggerItem, FadeUp } from "@/components/motion/FadeUp";
 import { formatDate, latestPublished, papers } from "@/lib/research";
 
-const articles = [
+type Article = {
+  tag?: string;
+  date: string;
+  readTime: string;
+  title: string;
+  excerpt: string;
+  href?: string;
+};
+
+const articles: Article[] = [
+  {
+    tag: "Case study",
+    date: "Dec 2026",
+    readTime: "7 min read",
+    title: "From fragmented grant tracking to a shared operations hub",
+    excerpt:
+      "How a multi-client grant services team consolidated deadlines, documents and leadership visibility into one repeatable Microsoft 365 workspace, and what is still left to prove.",
+    href: "/insights/grants-operations-hub",
+  },
   {
     date: "Mar 2025",
     readTime: "6 min read",
@@ -18,14 +36,31 @@ const articles = [
     excerpt:
       "Not all L2s are built the same. When your application moves real money, finality guarantees and sequencer trust models matter more than gas costs.",
   },
-  {
-    date: "Jan 2025",
-    readTime: "5 min read",
-    title: "The hidden cost of building DeFi on the wrong chain",
-    excerpt:
-      "Chain selection is a decade-long decision. Most teams make it in a week based on developer familiarity. Here's what they should be asking instead.",
-  },
 ];
+
+function ArticleBody({ article }: { article: Article }) {
+  return (
+    <>
+      <div className="flex items-center gap-3 mb-6">
+        {article.tag && (
+          <>
+            <span className="font-mono text-xs text-[#1D4ED8]">{article.tag}</span>
+            <span className="text-[#E4E4E7]">·</span>
+          </>
+        )}
+        <span className="font-mono text-xs text-[#A1A1AA]">{article.date}</span>
+        <span className="text-[#E4E4E7]">·</span>
+        <span className="font-mono text-xs text-[#A1A1AA]">{article.readTime}</span>
+      </div>
+      {/* Accent top border on hover */}
+      <div className="h-px bg-[#E4E4E7] group-hover:bg-[#1D4ED8] transition-colors duration-150 mb-6" />
+      <h3 className="text-base font-semibold text-[#0A0A0A] group-hover:text-[#1D4ED8] leading-snug mb-4 transition-colors duration-150">
+        {article.title}
+      </h3>
+      <p className="text-sm text-[#52525B] leading-relaxed">{article.excerpt}</p>
+    </>
+  );
+}
 
 export function Insights() {
   const [paper] = papers;
@@ -77,21 +112,15 @@ export function Insights() {
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {articles.map((article) => (
             <StaggerItem key={article.title}>
-              <div
-                className="block border border-[#E4E4E7] p-8 group hover:border-[#1D4ED8] transition-colors duration-150 h-full"
-              >
-                <div className="flex items-center gap-3 mb-6">
-                  <span className="font-mono text-xs text-[#A1A1AA]">{article.date}</span>
-                  <span className="text-[#E4E4E7]">·</span>
-                  <span className="font-mono text-xs text-[#A1A1AA]">{article.readTime}</span>
+              {article.href ? (
+                <Link href={article.href} className="block border border-[#E4E4E7] p-8 group hover:border-[#1D4ED8] transition-colors duration-150 h-full">
+                  <ArticleBody article={article} />
+                </Link>
+              ) : (
+                <div className="block border border-[#E4E4E7] p-8 group hover:border-[#1D4ED8] transition-colors duration-150 h-full">
+                  <ArticleBody article={article} />
                 </div>
-                {/* Accent top border on hover */}
-                <div className="h-px bg-[#E4E4E7] group-hover:bg-[#1D4ED8] transition-colors duration-150 mb-6" />
-                <h3 className="text-base font-semibold text-[#0A0A0A] group-hover:text-[#1D4ED8] leading-snug mb-4 transition-colors duration-150">
-                  {article.title}
-                </h3>
-                <p className="text-sm text-[#52525B] leading-relaxed">{article.excerpt}</p>
-              </div>
+              )}
             </StaggerItem>
           ))}
         </StaggerContainer>
