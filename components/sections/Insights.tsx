@@ -1,7 +1,25 @@
 import { ArrowRight } from "lucide-react";
 import { StaggerContainer, StaggerItem, FadeUp } from "@/components/motion/FadeUp";
 
-const articles = [
+type Article = {
+  tag?: string;
+  date: string;
+  readTime: string;
+  title: string;
+  excerpt: string;
+  href: string;
+};
+
+const articles: Article[] = [
+  {
+    tag: "Case study",
+    date: "Dec 2026",
+    readTime: "7 min read",
+    title: "From fragmented grant tracking to a shared operations hub",
+    excerpt:
+      "How a multi-client grant services team consolidated deadlines, documents and leadership visibility into one repeatable Microsoft 365 workspace, and what is still left to prove.",
+    href: "/insights/grants-operations-hub",
+  },
   {
     date: "Mar 2025",
     readTime: "6 min read",
@@ -16,14 +34,6 @@ const articles = [
     title: "L2 selection criteria for payment systems in 2025",
     excerpt:
       "Not all L2s are built the same. When your application moves real money, finality guarantees and sequencer trust models matter more than gas costs.",
-    href: "#",
-  },
-  {
-    date: "Jan 2025",
-    readTime: "5 min read",
-    title: "The hidden cost of building DeFi on the wrong chain",
-    excerpt:
-      "Chain selection is a decade-long decision. Most teams make it in a week based on developer familiarity. Here's what they should be asking instead.",
     href: "#",
   },
 ];
@@ -55,6 +65,12 @@ export function Insights() {
                 className="block border border-[#E4E4E7] p-8 group hover:border-[#1D4ED8] transition-colors duration-150 h-full"
               >
                 <div className="flex items-center gap-3 mb-6">
+                  {article.tag && (
+                    <>
+                      <span className="font-mono text-xs text-[#1D4ED8]">{article.tag}</span>
+                      <span className="text-[#E4E4E7]">·</span>
+                    </>
+                  )}
                   <span className="font-mono text-xs text-[#A1A1AA]">{article.date}</span>
                   <span className="text-[#E4E4E7]">·</span>
                   <span className="font-mono text-xs text-[#A1A1AA]">{article.readTime}</span>
