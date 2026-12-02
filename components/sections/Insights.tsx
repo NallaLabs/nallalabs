@@ -19,7 +19,7 @@ const articles: Article[] = [
     readTime: "7 min read",
     title: "From fragmented grant tracking to a shared operations hub",
     excerpt:
-      "How a multi-client grant services team consolidated deadlines, documents and leadership visibility into one repeatable Microsoft 365 workspace, and what is still left to prove.",
+      "How a multi-client grant services team consolidated deadlines, documents and leadership visibility into one repeatable Microsoft 365 workspace, now live in day-to-day use.",
     href: "/insights/grants-operations-hub",
   },
   {

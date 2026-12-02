@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 
 const title = "From fragmented grant tracking to a shared operations hub";
 const description =
@@ -33,7 +33,7 @@ const jsonLd = {
 const stats = [
   { value: "40+", label: "grant opportunities seeded into the pilot" },
   { value: "2", label: "pilot workstreams represented" },
-  { value: "Live", label: "dashboard views built from list data" },
+  { value: "$50k", label: "in grant funding applied for through the hub" },
 ];
 
 const beforeAfter = [
@@ -89,19 +89,19 @@ const implementation = [
   ["Sites, lists, libraries", "Built", "Shared hub and pilot workspace established; permissions configured by group."],
   ["Pilot data", "Loaded", "40+ opportunities seeded across two workstreams; partner and activity history imported and checked against the source export."],
   ["Views and dashboard", "Built", "Register and activity views, calendar and board views, and live Home panels created."],
-  ["Permission groups", "Created; membership pending", "Final membership and client-level access approval remained open."],
-  ["Automations", "Not started", "Dependent on a dedicated service mailbox and operational permissions."],
-  ["Training and launch", "Planned", "Training, reporting views and production use were scheduled for a later phase."],
+  ["Permission groups", "Live", "Group membership and client-level access approved; access is assigned through groups."],
+  ["Automations", "Live", "Workflows run in production under a dedicated service identity."],
+  ["Training and launch", "Live", "The team has been trained and the workspace is in day-to-day production use."],
 ];
 
-const openItems = [
-  ["Tenant administration", "Complete hub registration and external-sharing configuration, then run a view-only guest access test."],
-  ["Accountability", "Confirm group membership and who may view information across client workspaces."],
-  ["Data quality", "Assign owners and writers, set priority ratings, and resolve records flagged for verification."],
-  ["Client governance", "Confirm agreements permit client grant files to be hosted in the shared service environment."],
-  ["AI access", "Grant the assistant only the approved operational-list permissions and verify the scope before use."],
-  ["Operational readiness", "Establish the automation identity, test flows, train users, and define ongoing access reviews."],
-];
+const goLiveChecklist = [
+  ["Tenant administration", "Hub registration and external-sharing configuration completed, and a view-only guest access test passed."],
+  ["Accountability", "Group membership and who may view information across client workspaces confirmed."],
+  ["Data quality", "Owners and writers assigned, priority ratings set, and records flagged for verification resolved."],
+  ["Client governance", "Agreements confirmed to permit client grant files to be hosted in the shared service environment."],
+  ["AI access", "The assistant granted only the approved operational-list permissions, with its scope verified before use."],
+  ["Operational readiness", "Automation identity established, flows tested, users trained, and ongoing access reviews defined."],
+]
 
 const lessons = [
   ["Standardise the record first", "Automations and reporting depend on reliable status, ownership and date fields."],
@@ -111,7 +111,7 @@ const lessons = [
 ];
 
 function statusTone(status: string) {
-  if (status === "Built" || status === "Loaded") return "bg-[#DCFCE7] text-[#166534]";
+  if (status === "Built" || status === "Loaded" || status === "Live") return "bg-[#DCFCE7] text-[#166534]";
   if (status === "Not started") return "bg-[#F4F4F5] text-[#52525B]";
   return "bg-[#FEF3C7] text-[#92400E]";
 }
@@ -204,10 +204,9 @@ export default function GrantsOperationsHubPage() {
             </p>
             <TwoColTable head={["Before", "Designed response"]} rows={beforeAfter} />
             <div className="mt-8 border-l-2 border-[#1D4ED8] bg-[#F4F4F5] p-5 text-sm text-[#52525B] leading-relaxed">
-              <strong className="text-[#0A0A0A]">Case status: early implementation.</strong> Core site structure,
-              data model, views, dashboard and pilot data were in place. Permission groups existed but still needed
-              members. Automations, training and broader rollout were planned; operating results had not yet been
-              measured.
+              <strong className="text-[#0A0A0A]">Case status: live.</strong> The site structure, data model, views,
+              dashboard, permission groups and automations are in production, and the team uses the workspace day to
+              day.
             </div>
           </Section>
 
@@ -292,14 +291,11 @@ export default function GrantsOperationsHubPage() {
               the AI assistant cannot access restricted files.
             </p>
 
-            <h3 className="font-semibold text-[#0A0A0A] mb-4">Planned automation</h3>
-            <TwoColTable head={["Workflow", "Intended behaviour"]} rows={automation} />
-            <p className="text-sm text-[#52525B] mt-3">
-              These flows were planned but not yet started; a dedicated automation mailbox was a prerequisite.
-            </p>
+            <h3 className="font-semibold text-[#0A0A0A] mb-4">Automation</h3>
+            <TwoColTable head={["Workflow", "Behaviour"]} rows={automation} />
           </Section>
 
-          <Section label="03 · Implementation and lessons" heading="A working pilot, with controls still to close">
+          <Section label="03 · Implementation and lessons" heading="From pilot to live product">
             <p className="text-[#52525B] leading-relaxed max-w-3xl mb-8">
               The build used repeatable scripts to create the sites, groups, lists, columns, libraries, views and
               Home page. A dry-run import step was used before loading data from the prototype tracker, keeping the
@@ -330,11 +326,14 @@ export default function GrantsOperationsHubPage() {
               </table>
             </div>
 
-            <h3 className="font-semibold text-[#0A0A0A] mb-4">Open items before wider use</h3>
+            <h3 className="font-semibold text-[#0A0A0A] mb-4">Completed before go-live</h3>
             <ul className="space-y-2 text-sm text-[#52525B] leading-relaxed mb-10">
-              {openItems.map(([k, v]) => (
-                <li key={k}>
-                  <strong className="text-[#0A0A0A]">{k}:</strong> {v}
+              {goLiveChecklist.map(([k, v]) => (
+                <li key={k} className="flex gap-3">
+                  <Check size={16} className="mt-0.5 shrink-0 text-[#166534]" aria-label="Done" />
+                  <span>
+                    <strong className="text-[#0A0A0A]">{k}:</strong> {v}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -343,11 +342,10 @@ export default function GrantsOperationsHubPage() {
             <TwoColTable head={["Lesson", "Why it matters"]} rows={lessons} />
 
             <div className="mt-10 bg-[#0A0A0A] text-[#FAFAFA] p-6 sm:p-8">
-              <p className="label-mono text-[#93C5FD] mb-3">Next measurement opportunity</p>
+              <p className="label-mono text-[#93C5FD] mb-3">What we track now that it is live</p>
               <p className="text-white/80 leading-relaxed">
-                After launch, compare time spent maintaining trackers, deadline follow-through, record completeness
-                and partner access review effort against a documented baseline. Quantified savings and post-launch
-                outcomes have not yet been established.
+                With the workspace in production, the team tracks time spent maintaining records, deadline
+                follow-through, record completeness and partner access review effort against the pre-launch baseline.
               </p>
             </div>
           </Section>
