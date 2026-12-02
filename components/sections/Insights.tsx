@@ -9,7 +9,7 @@ type Article = {
   readTime: string;
   title: string;
   excerpt: string;
-  href?: string;
+  href: string;
 };
 
 const articles: Article[] = [
@@ -23,18 +23,22 @@ const articles: Article[] = [
     href: "/insights/grants-operations-hub",
   },
   {
-    date: "Mar 2025",
-    readTime: "6 min read",
-    title: "Why most smart contract audits miss architectural risk",
+    tag: "Case study",
+    date: "Jul 2026",
+    readTime: "5 min read",
+    title: "Closing the gap between design and build on a content platform",
     excerpt:
-      "Line-by-line audits catch bugs. Architecture reviews catch the mistakes that make bugs inevitable. The difference is where most projects get it wrong.",
+      "A page-by-page review of built screens against their designs: twelve differences logged, ranked and paired with fixes, and a client layout question answered with a mockup.",
+    href: "/insights/design-build-review",
   },
   {
-    date: "Feb 2025",
-    readTime: "8 min read",
-    title: "L2 selection criteria for payment systems in 2025",
+    tag: "Case study",
+    date: "Jul 2026",
+    readTime: "5 min read",
+    title: "Redesigning a customer-segment library for 1,000 audiences, not 7",
     excerpt:
-      "Not all L2s are built the same. When your application moves real money, finality guarantees and sequencer trust models matter more than gas costs.",
+      "How we restructured the customer-segment library in an e-commerce data platform: a scannable table, one filter panel, two fixed actions and status changes kept apart from everything else.",
+    href: "/insights/customer-segment-library",
   },
 ];
 
@@ -112,15 +116,9 @@ export function Insights() {
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {articles.map((article) => (
             <StaggerItem key={article.title}>
-              {article.href ? (
-                <Link href={article.href} className="block border border-[#E4E4E7] p-8 group hover:border-[#1D4ED8] transition-colors duration-150 h-full">
-                  <ArticleBody article={article} />
-                </Link>
-              ) : (
-                <div className="block border border-[#E4E4E7] p-8 group hover:border-[#1D4ED8] transition-colors duration-150 h-full">
-                  <ArticleBody article={article} />
-                </div>
-              )}
+              <Link href={article.href} className="block border border-[#E4E4E7] p-8 group hover:border-[#1D4ED8] transition-colors duration-150 h-full">
+                <ArticleBody article={article} />
+              </Link>
             </StaggerItem>
           ))}
         </StaggerContainer>
