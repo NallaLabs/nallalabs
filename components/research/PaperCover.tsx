@@ -38,7 +38,7 @@ export function PaperCover({ paper, version }: { paper: Paper; version: PaperVer
           {paper.title}
         </p>
         <p className="text-sm text-white/60 max-w-xs leading-relaxed">
-          A passenger-centred diagnostic framework for congestion in Nairobi, Kenya
+          {paper.coverLine}
         </p>
       </div>
     </div>
