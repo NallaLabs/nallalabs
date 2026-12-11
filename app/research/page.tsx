@@ -8,12 +8,12 @@ import { PaperCover } from "@/components/research/PaperCover";
 import { formatDate, latestPublished, papers } from "@/lib/research";
 
 const description =
-  "Open, versioned research from Nalla Labs on the systems African cities and institutions run on, starting with Traffic Jam, a study of Nairobi traffic congestion. Free to read, download and contribute.";
+  "Open, versioned research from Nalla Labs on the systems African cities and institutions run on: Nairobi traffic congestion, youth-safe AI in mental health, and more. Free to read, download and contribute.";
 
 export const metadata: Metadata = {
-  title: "Research: Open Studies on Nairobi Traffic and African Systems",
+  title: "Research: Open Studies on African Systems, from Nairobi Traffic to Youth-Safe AI",
   description,
-  keywords: ["Nalla Labs research", "Nairobi traffic research", "urban mobility Kenya", "open research Africa", "traffic congestion Nairobi"],
+  keywords: ["Nalla Labs research", "Nairobi traffic research", "urban mobility Kenya", "open research Africa", "traffic congestion Nairobi", "youth-safe AI", "digital mental health Africa"],
   alternates: {
     canonical: "/research",
   },
@@ -61,7 +61,7 @@ const jsonLd = {
 };
 
 export default function ResearchIndexPage() {
-  const [featured] = papers;
+  const [featured, ...others] = papers;
   const latest = latestPublished(featured);
 
   return (
@@ -143,10 +143,58 @@ export default function ResearchIndexPage() {
               </Link>
             </FadeUp>
 
+            {/* More papers */}
+            {others.length > 0 ? (
+              <div className="mt-6">
+                <p className="label-mono mb-4 mt-14">More research</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {others.map((paper, i) => {
+                    const v = latestPublished(paper);
+                    return (
+                      <FadeUp key={paper.slug} delay={0.05 * i}>
+                        <Link
+                          href={paper.href}
+                          className="group flex h-full flex-col justify-between gap-8 border border-[#E4E4E7] bg-white p-6 sm:p-8 hover:border-[#0A0A0A] transition-colors"
+                        >
+                          <div>
+                            <div className="flex flex-wrap items-center gap-2 mb-5">
+                              <span className="label-mono !text-[0.65rem] border border-[#E4E4E7] px-2 py-0.5">
+                                {paper.kind}
+                              </span>
+                              <span className="label-mono !text-[0.65rem] border border-[#E4E4E7] px-2 py-0.5">
+                                {paper.category}
+                              </span>
+                            </div>
+                            <h3 className="text-xl font-semibold tracking-tight text-[#0A0A0A] mb-1.5">
+                              {paper.title}
+                            </h3>
+                            <p className="text-sm text-[#71717A] leading-relaxed mb-4">{paper.subtitle}</p>
+                            <p className="text-sm text-[#52525B] leading-relaxed">{paper.excerpt}</p>
+                          </div>
+                          <div className="flex items-end justify-between gap-4 border-t border-[#E4E4E7] pt-5">
+                            <div className="text-sm">
+                              <p className="text-[#0A0A0A] font-medium">{paper.author}</p>
+                              <p className="label-mono !text-[0.65rem] mt-1">
+                                {formatDate(v.publishedAt)} · v{v.version} · {v.pages} pages
+                              </p>
+                            </div>
+                            <span className="inline-flex items-center gap-2 text-sm text-[#0A0A0A] whitespace-nowrap">
+                              Read
+                              <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                            </span>
+                          </div>
+                        </Link>
+                      </FadeUp>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
+
             {/* What's next */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
               <FadeUp delay={0.05} className="border border-dashed border-[#A1A1AA] p-6 sm:p-8">
-                <p className="label-mono !text-[0.65rem] mb-4">Coming next</p>
+                <p className="label-mono !text-[0.65rem] mb-4">Coming next · Traffic Jam</p>
                 <h3 className="font-semibold tracking-tight text-[#0A0A0A] mb-3">
                   Four follow-on papers, each with its own data
                 </h3>

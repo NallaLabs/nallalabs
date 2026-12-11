@@ -118,7 +118,7 @@ export function FeedbackForm({ paper }: { paper: Paper }) {
           <label htmlFor="fb-role" className="label-mono block mb-2">You are a</label>
           <select id="fb-role" name="role" defaultValue="" className={`${fieldClass} appearance-none`}>
             <option value="">Prefer not to say</option>
-            {contributorRoles.map((role) => (
+            {(paper.roles ?? contributorRoles).map((role) => (
               <option key={role} value={role}>
                 {role}
               </option>

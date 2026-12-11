@@ -33,10 +33,18 @@ export type Paper = {
   author: string;
   authorRole: string;
   orcid?: string;
+  /** Initials shown in the author badge. */
+  authorInitials: string;
+  /** Short line under the title on the index card cover. */
+  coverLine: string;
+  /** Where the paper was submitted or published, if anywhere besides this site. */
+  venue?: string;
   license: string;
   /** Verbatim abstract, shown on the page so Google Scholar can index it. */
   abstract: string;
   keywords: string[];
+  /** Roles offered in the feedback form; defaults to `contributorRoles`. */
+  roles?: string[];
   versions: PaperVersion[];
 };
 
@@ -53,6 +61,8 @@ export const trafficJam: Paper = {
   author: "Allan Robinson",
   authorRole: "VP AI Engineering, Nalla Labs",
   orcid: "0009-0002-4515-6159",
+  authorInitials: "AR",
+  coverLine: "A passenger-centred diagnostic framework for congestion in Nairobi, Kenya",
   license: "CC BY-NC 4.0 (paper) · MIT (model code)",
   abstract:
     "Urban congestion in Nairobi is commonly addressed through road building, enforcement and transport technology, yet recurring delays may also arise from interactions among road capacity, public transport operations, traffic management, road-user behaviour and institutional coordination. This paper develops a passenger-centred framework for identifying where delay originates rather than only where it is observed, and sets out a research programme to test it. Using secondary data from the Japan International Cooperation Agency’s 2023 household survey, TomTom speed indicators and national statistics, a wage-based model estimates the economic cost of weekday peak congestion in the Nairobi Metropolitan Area at about KSh 46.3 billion a year under central assumptions; a Monte Carlo analysis gives a 90% uncertainty interval of KSh 33.6–70.8 billion, with the value of travel time and peak delay accounting for most of the variance. An illustrative stage seat-supply model shows how delays on inbound vehicle trips could produce passenger queues at central stages; it requires field calibration. A review of congestion economics, from Pigou and Vickrey to recent field experiments, and of Nairobi’s monitoring systems informs a proposed diagnosis-first pilot with a named operating owner, comparison sites and a pre-specified difference-in-differences evaluation, and a staged design for an AI-assisted coordination system in which decisions remain with responsible institutions. No primary fieldwork has yet been conducted. The contributions are a preliminary estimate, a diagnostic framework, an operational model, and a protocol for validation and replication in other cities.",
@@ -102,7 +112,64 @@ export const trafficJam: Paper = {
   ],
 };
 
-export const papers = [trafficJam];
+export const safetyByDesign: Paper = {
+  slug: "safety-by-design",
+  href: "/research/safety-by-design",
+  category: "Digital health & AI safety",
+  kind: "Policy paper",
+  title: "Safety by Design",
+  subtitle: "Building Youth-Safe, AI-Augmented Mental Health Access in East Africa",
+  excerpt:
+    "AI can shorten the queue to a therapist for Africa's youth, but only if safeguards come first. Three design commitments, and what policy should require.",
+  author: "Fred Munene Gitonga",
+  authorRole: "Chief Technology Officer, Nawe Wellness Limited",
+  authorInitials: "FG",
+  coverLine: "Youth-safe, AI-augmented mental health access in East Africa",
+  venue: "UNDP–ISS Call for Papers, Youth-Safe Digital Futures (2026)",
+  license: "© 2026 Fred Munene Gitonga. All rights reserved.",
+  abstract:
+    "Africa’s youth are being brought onto digital and AI-mediated platforms faster than the safeguards meant to protect them are being built. Drawing on practitioner experience building Nawe, a youth-led digital mental health platform connecting individuals, corporate HR teams, schools and NGOs to licensed therapists across Kenya and East Africa, and a review of the available evidence on AI bias, safety, workforce impact and regulation, this paper argues that youth-safe AI in mental health requires three concrete commitments: bias-aware design that does not assume symptom presentation is universal, safety architecture that treats health conversations as a high-value attack target, and a human-in-the-loop model that keeps AI in an augmentation role around the therapeutic relationship. It closes with recommendations at community, national, regional and continental levels, and is explicit about where the underlying evidence is still thin.",
+  keywords: [
+    "digital mental health",
+    "youth-safe AI",
+    "AI bias",
+    "human-in-the-loop",
+    "AI safety",
+    "health data protection",
+    "low-resource languages",
+    "AI governance",
+    "Kenya",
+    "East Africa",
+  ],
+  roles: [
+    "Researcher",
+    "Clinician or therapist",
+    "Engineer or data scientist",
+    "Youth or student",
+    "Policy or government",
+    "NGO or civil society",
+    "Funder",
+    "Media",
+    "Other",
+  ],
+  versions: [
+    {
+      version: "1.0",
+      publishedAt: "2026-12-11",
+      file: "/research/safety-by-design/Fred_Gitonga_2026_Safety_by_Design_v1.0.pdf",
+      pages: 5,
+      sizeMb: 0.2,
+      bytes: 196981,
+      status: "current",
+      changes: [
+        "Submitted to the UNDP–ISS call for papers, Youth-Safe Digital Futures: From Digital Inclusion to Responsible AI for Peace and Development in Africa (August 2026). Under editorial review.",
+        "Public copy adds the Ministry of Information, Communications and the Digital Economy's URL for the Kenya National AI Strategy 2025–2030 reference. The text is otherwise unchanged.",
+      ],
+    },
+  ],
+};
+
+export const papers = [trafficJam, safetyByDesign];
 
 export const feedbackTypes = [
   "General comment",
