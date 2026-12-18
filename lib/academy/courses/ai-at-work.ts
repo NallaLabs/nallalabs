@@ -30,7 +30,7 @@ export const course = {
   tagline: "Build one AI tool that does a real job in your business, and know it's right.",
   summary:
     "A short, hands-on course for business owners and managers in Kenya. You leave with one working AI automation on your own business process, built with Claude, Claude skills and simple workflow tools, plus the checks that make it safe to rely on.",
-  principle: "AI reads, code counts, people decide.",
+  principle: "AI reads, people decide.",
   sessions: 6,
   hoursPerSession: 2.5,
   weeks: 3,
