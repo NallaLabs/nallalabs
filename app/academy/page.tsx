@@ -49,6 +49,12 @@ export default function AcademyPage() {
                 Apply for a seat
               </Link>
             </div>
+            <p className="mt-6 text-[15px] text-[#3F3F46]">
+              Training a team?{" "}
+              <Link href="/ai-at-work#teams" className="text-[#1D4ED8] underline underline-offset-2">
+                Ask about an in-house cohort
+              </Link>
+            </p>
           </div>
 
           <dl className="divide-y divide-[#E4E4E7] border-y border-[#E4E4E7] text-[15px]">
@@ -56,7 +62,7 @@ export default function AcademyPage() {
               ["Next cohort", intake.dates ?? "Dates go to applicants first"],
               ["Format", `${aiAtWork.sessions} sessions of ${aiAtWork.hoursPerSession} hours over ${aiAtWork.weeks} weeks`],
               ["Group", `Up to ${aiAtWork.maxSeats} people`],
-              ["Price", intake.price ?? "Set with the first intake dates"],
+              ["Price", [intake.price ?? "Set with the first intake dates", intake.earlyBird].filter(Boolean).join(". ")],
             ].map(([k, v]) => (
               <div key={k} className="grid sm:grid-cols-[minmax(0,7rem)_minmax(0,1fr)] gap-x-4 gap-y-0.5 py-3">
                 <dt className="text-[#52525B]">{k}</dt>

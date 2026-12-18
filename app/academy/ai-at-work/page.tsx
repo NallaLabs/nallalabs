@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   course,
   intake,
+  team,
   audience,
   sessions,
   sessionContract,
@@ -12,6 +13,7 @@ import {
 } from "@/lib/academy/courses/ai-at-work";
 import { AiAtWorkWaitlistForm } from "@/components/academy/AiAtWorkWaitlistForm";
 import { ExtractionSample } from "@/components/academy/ExtractionSample";
+import { TeamInquiryForm } from "@/components/academy/TeamInquiryForm";
 
 const description =
   "A hands-on AI course for business owners and managers in Kenya. In 6 sessions, build one working AI automation on your own business process with Claude, Claude skills and simple workflow tools, and learn how to check it's right.";
@@ -207,8 +209,11 @@ export default function AiAtWorkPage() {
           <div>
             <h2 className="text-h2">Format, dates and price</h2>
             <p className="mt-4 text-sm text-[#52525B]">
-              For a whole team, we run in-house cohorts of 8–15 staff around your own processes. Choose &ldquo;Team
-              cohort for my company&rdquo; on the form.
+              Training a whole team?{" "}
+              <a href="#teams" className="text-[#1D4ED8] underline underline-offset-2">
+                Ask about an in-house cohort
+              </a>
+              .
             </p>
           </div>
           <dl className="divide-y divide-[#E4E4E7] border-y border-[#E4E4E7]">
@@ -218,7 +223,7 @@ export default function AiAtWorkPage() {
               ["Cohort size", `Up to ${course.maxSeats} people, so every lab stays hands-on`],
               ["Schedule", intake.schedule ?? "Weekday evenings or Saturdays: tell us which suits you"],
               ["Next intake", intake.dates ?? "Dates go to applicants first"],
-              ["Price", intake.price ?? "Set with the first intake dates"],
+              ["Price", [intake.price ?? "Set with the first intake dates", intake.earlyBird].filter(Boolean).join(". ")],
               ["Tools", course.tools.join(", ")],
             ].map(([k, v]) => (
               <div key={k} className="grid sm:grid-cols-[9rem_1fr] gap-1 sm:gap-4 py-3">
@@ -230,7 +235,33 @@ export default function AiAtWorkPage() {
         </div>
       </section>
 
-      {/* 9. Questions */}
+      {/* 9. Teams and companies */}
+      <section id="teams" className="max-w-6xl mx-auto px-4 sm:px-8 py-16 scroll-mt-14 grid lg:grid-cols-2 gap-12">
+        <div>
+          <h2 className="text-h2 mb-4">Train your team in-house</h2>
+          <p className="text-lg text-[#27272A] leading-relaxed">{team.what}</p>
+          <dl className="mt-8 divide-y divide-[#E4E4E7] border-y border-[#E4E4E7]">
+            {[
+              ["Team size", team.size],
+              ["Price", team.price],
+              ["Dates", "Agreed with you"],
+              ["Where", "Online, at your offices, or both"],
+            ].map(([k, v]) => (
+              <div key={k} className="grid sm:grid-cols-[9rem_1fr] gap-1 sm:gap-4 py-3">
+                <dt className="font-medium">{k}</dt>
+                <dd className="text-[#52525B]">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="border border-[#E4E4E7] bg-white p-5 sm:p-8">
+          <h3 className="text-xl font-semibold tracking-tight mb-1">Ask about a team cohort</h3>
+          <p className="text-sm text-[#52525B] mb-6">Tell us about your team and the work you want to automate.</p>
+          <TeamInquiryForm />
+        </div>
+      </section>
+
+      {/* 10. Questions */}
       <section className="max-w-3xl mx-auto px-4 sm:px-8 py-16">
         <h2 className="text-h2 mb-8">Questions people ask</h2>
         <div className="divide-y divide-[#E4E4E7] border-y border-[#E4E4E7]">
@@ -248,14 +279,15 @@ export default function AiAtWorkPage() {
         </div>
       </section>
 
-      {/* 10. Waitlist */}
+      {/* 11. Individual applications */}
       <section id="waitlist" className="bg-[#F4F4F5] border-t border-[#E4E4E7] scroll-mt-14">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-16 grid lg:grid-cols-2 gap-12">
           <div>
             <h2 className="text-h2 mb-4">Apply for the 4 January cohort</h2>
             <p className="text-[#52525B] leading-relaxed">
               Tell us the task you want to automate. Your answer shapes the labs, and the examples we show at the free
-              60-minute workshop that opens each intake. Up to {course.maxSeats} seats; the first 3 are KES 25,000.
+              60-minute workshop that opens each intake. Up to {course.maxSeats} seats at {intake.price}; the first 3 people
+              to confirm a seat pay KES 25,000.
             </p>
           </div>
           <AiAtWorkWaitlistForm />
