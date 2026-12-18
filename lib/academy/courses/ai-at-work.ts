@@ -45,10 +45,24 @@ export const course = {
 };
 
 /** The next cohort. A null field falls back to wording that asks applicants instead. */
-export const intake: { dates: string | null; schedule: string | null; price: string | null } = {
+export const intake: {
+  dates: string | null;
+  schedule: string | null;
+  price: string | null;
+  earlyBird: string | null;
+} = {
   dates: "Starts Monday 4 January 2027",
   schedule: null,
-  price: "KES 30,000 per person; KES 25,000 for the first 3 seats",
+  price: "KES 30,000 per person",
+  // Plan §3: the first 3 seats in each cohort are discounted, to reward early sign-ups and reach the 7-seat minimum.
+  earlyBird: "Early bird: the first 3 people to confirm a seat pay KES 25,000",
+};
+
+/** In-house cohort for one company (plan §3, tier 2). */
+export const team = {
+  size: "8–15 staff",
+  price: "From KES 250,000 for a team of up to 10",
+  what: "The same six sessions, run for your staff alone and built around your company's own processes, documents and tools. Each person still leaves with a working automation, and your managers get one handover page per tool.",
 };
 
 export const audience = [
@@ -209,7 +223,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Can my team do it together?",
-    a: "Yes. We run in-house cohorts for 8–15 staff, built around your company's own processes. Choose \"Team cohort for my company\" on the application form and we will be in touch.",
+    a: "Yes. We run in-house cohorts for 8–15 staff, built around your company's own processes, from KES 250,000 for a team of up to 10. Use the team inquiry form on this page.",
   },
   {
     q: "What if I miss a session?",

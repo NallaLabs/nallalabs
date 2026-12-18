@@ -13,7 +13,7 @@ const roles = [
 
 const companySizes = ["Just me", "2–10 staff", "11–50 staff", "51–200 staff", "200+ staff"];
 
-const schedules = ["Weekday evenings", "Saturdays", "Either", "Team cohort for my company"];
+const schedules = ["Weekday evenings", "Saturdays", "Either"];
 
 const field =
   "w-full border border-[#E4E4E7] bg-white px-4 py-3 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#0A0A0A] transition-colors";

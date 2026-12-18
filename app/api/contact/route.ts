@@ -14,6 +14,9 @@ type ContactPayload = {
   companySize?: string;
   schedule?: string;
   task?: string;
+  // AI at Work team inquiry (source: "ai-at-work-team")
+  teamSize?: string;
+  timing?: string;
 };
 
 function clean(value: unknown) {
@@ -36,6 +39,10 @@ export async function POST(request: Request) {
 
   if (website) {
     return NextResponse.json({ message: "Thanks for reaching out." });
+  }
+
+  if (clean(body.source) === "ai-at-work-team") {
+    return aiAtWorkTeamInquiry(body, { name, company, email });
   }
 
   if (clean(body.source) === "ai-at-work") {
@@ -102,4 +109,40 @@ async function aiAtWorkWaitlist(
   }
 
   return NextResponse.json({ message: "Application received." });
+}
+
+async function aiAtWorkTeamInquiry(
+  body: ContactPayload,
+  { name, company, email }: { name: string; company: string; email: string },
+) {
+  const task = clean(body.task);
+
+  if (!name || !email || !company || !task) {
+    return NextResponse.json(
+      { error: "Name, work email, company, and the work you want to automate are required." },
+      { status: 400 },
+    );
+  }
+
+  const subject = `AI at Work team inquiry: ${company}`;
+  const text = [
+    "Source: ai-at-work-team",
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Role: ${clean(body.role) || "-"}`,
+    `Company: ${company}`,
+    `Team size: ${clean(body.teamSize) || "-"}`,
+    `Preferred timing: ${clean(body.timing) || "-"}`,
+    "",
+    "Work to automate:",
+    task,
+  ].join("\n");
+
+  const sent = await sendToInbox({ replyTo: email, subject, text });
+
+  if (!sent.ok) {
+    return NextResponse.json({ error: sent.error }, { status: sent.status });
+  }
+
+  return NextResponse.json({ message: "Inquiry received." });
 }
