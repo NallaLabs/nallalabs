@@ -13,11 +13,11 @@ const services = [
   },
   {
     label: "Nalla Academy",
-    title: "Zero to Hero Engineering",
+    title: "Courses for engineers and managers",
     description:
-      "A 26-week course that takes complete beginners to job-ready software engineers. It covers Go, Linux, databases and security, in plain English with Kenyan examples. Our best graduates join the Studio.",
-    tags: ["26 weeks", "Go", "Linux", "Security"],
-    cta: "See the curriculum",
+      "Zero to Hero takes complete beginners to job-ready software engineers in 26 weeks: Go, Linux, databases and security, in plain English with Kenyan examples. AI at Work teaches business owners and managers to build one AI automation on their own process, and check it's right.",
+    tags: ["Zero to Hero", "AI at Work", "Go", "Claude"],
+    cta: "See the courses",
     href: "https://academy.nallalabs.xyz",
   },
   {

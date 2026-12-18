@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { weeks, getWeek, getPhase, projectsForWeek, GATE_PHASE } from "@/lib/academy/curriculum";
+import { weeks, getWeek, getPhase, projectsForWeek, GATE_PHASE } from "@/lib/academy/courses/zero-to-hero";
 import { getLesson } from "@/lib/academy/lessons";
 
 export const dynamicParams = false;
@@ -10,19 +10,19 @@ export function generateStaticParams() {
   return weeks.map((w) => ({ week: String(w.number) }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/academy/week/[week]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/academy/zero-to-hero/week/[week]">): Promise<Metadata> {
   const week = getWeek(Number((await params).week));
   if (!week) return {};
   return {
     title: `Week ${week.number}: ${week.title} — Academy`,
     description: `Week ${week.number} of Zero to Hero Software Engineering. Deliverable: ${week.deliverable}.`,
-    alternates: { canonical: `/week/${week.number}` },
+    alternates: { canonical: `/zero-to-hero/week/${week.number}` },
   };
 }
 
 const criteriaLabels = ["understand", "explain", "build", "debug", "test", "secure", "deploy", "operate"] as const;
 
-export default async function WeekPage({ params }: PageProps<"/academy/week/[week]">) {
+export default async function WeekPage({ params }: PageProps<"/academy/zero-to-hero/week/[week]">) {
   const week = getWeek(Number((await params).week));
   if (!week) notFound();
 
@@ -36,6 +36,10 @@ export default async function WeekPage({ params }: PageProps<"/academy/week/[wee
       <nav className="text-sm text-[#52525B] mb-8">
         <Link href="/" className="hover:text-[#0A0A0A]">
           Academy
+        </Link>{" "}
+        /{" "}
+        <Link href="/zero-to-hero" className="hover:text-[#0A0A0A]">
+          Zero to Hero
         </Link>{" "}
         / Week {week.number}
       </nav>
@@ -56,7 +60,7 @@ export default async function WeekPage({ params }: PageProps<"/academy/week/[wee
           {week.days.map((topic, i) => (
             <li key={i}>
               <Link
-                href={`/week/${week.number}/day/${i + 1}`}
+                href={`/zero-to-hero/week/${week.number}/day/${i + 1}`}
                 className="group flex gap-4 border border-[#E4E4E7] bg-white p-5 hover:border-[#1D4ED8] transition-colors"
               >
                 <span className="font-mono text-sm text-[#A1A1AA] w-12 shrink-0">Day {i + 1}</span>
@@ -124,14 +128,14 @@ export default async function WeekPage({ params }: PageProps<"/academy/week/[wee
 
       <nav className="flex justify-between mt-16 pt-6 border-t border-[#E4E4E7] text-sm">
         {getWeek(week.number - 1) ? (
-          <Link href={`/week/${week.number - 1}`} className="hover:text-[#1D4ED8]">
+          <Link href={`/zero-to-hero/week/${week.number - 1}`} className="hover:text-[#1D4ED8]">
             ← Week {week.number - 1}
           </Link>
         ) : (
           <span />
         )}
         {getWeek(week.number + 1) && (
-          <Link href={`/week/${week.number + 1}`} className="hover:text-[#1D4ED8]">
+          <Link href={`/zero-to-hero/week/${week.number + 1}`} className="hover:text-[#1D4ED8]">
             Week {week.number + 1} →
           </Link>
         )}

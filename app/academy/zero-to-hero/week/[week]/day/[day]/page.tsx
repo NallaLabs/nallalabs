@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { weeks, getWeek, getPhase, lessonContract, GATE_PHASE } from "@/lib/academy/curriculum";
+import { weeks, getWeek, getPhase, lessonContract, GATE_PHASE } from "@/lib/academy/courses/zero-to-hero";
 import { getLesson } from "@/lib/academy/lessons";
 import { Markdown } from "@/components/academy/Markdown";
 
@@ -11,7 +11,7 @@ export function generateStaticParams() {
   return weeks.flatMap((w) => w.days.map((_, i) => ({ week: String(w.number), day: String(i + 1) })));
 }
 
-async function resolve(params: PageProps<"/academy/week/[week]/day/[day]">["params"]) {
+async function resolve(params: PageProps<"/academy/zero-to-hero/week/[week]/day/[day]">["params"]) {
   const { week: w, day: d } = await params;
   const week = getWeek(Number(w));
   const day = Number(d);
@@ -19,13 +19,13 @@ async function resolve(params: PageProps<"/academy/week/[week]/day/[day]">["para
   return { week, day, topic: week.days[day - 1] };
 }
 
-export async function generateMetadata({ params }: PageProps<"/academy/week/[week]/day/[day]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/academy/zero-to-hero/week/[week]/day/[day]">): Promise<Metadata> {
   const r = await resolve(params);
   if (!r) return {};
   return {
     title: `Week ${r.week.number} Day ${r.day}: ${r.topic} — Academy`,
     description: r.topic,
-    alternates: { canonical: `/week/${r.week.number}/day/${r.day}` },
+    alternates: { canonical: `/zero-to-hero/week/${r.week.number}/day/${r.day}` },
   };
 }
 
@@ -43,7 +43,7 @@ function neighbour(weekNumber: number, day: number, step: 1 | -1) {
   return week ? { week: w, day: d, topic: week.days[d - 1] } : null;
 }
 
-export default async function DayPage({ params }: PageProps<"/academy/week/[week]/day/[day]">) {
+export default async function DayPage({ params }: PageProps<"/academy/zero-to-hero/week/[week]/day/[day]">) {
   const r = await resolve(params);
   if (!r) notFound();
   const { week, day, topic } = r;
@@ -60,7 +60,11 @@ export default async function DayPage({ params }: PageProps<"/academy/week/[week
           Academy
         </Link>{" "}
         /{" "}
-        <Link href={`/week/${week.number}`} className="hover:text-[#0A0A0A]">
+        <Link href="/zero-to-hero" className="hover:text-[#0A0A0A]">
+          Zero to Hero
+        </Link>{" "}
+        /{" "}
+        <Link href={`/zero-to-hero/week/${week.number}`} className="hover:text-[#0A0A0A]">
           Week {week.number}
         </Link>{" "}
         / Day {day}
@@ -94,7 +98,7 @@ export default async function DayPage({ params }: PageProps<"/academy/week/[week
 
       <nav className="grid grid-cols-2 gap-4 mt-16 pt-6 border-t border-[#E4E4E7] text-sm">
         {prev ? (
-          <Link href={`/week/${prev.week}/day/${prev.day}`} className="group">
+          <Link href={`/zero-to-hero/week/${prev.week}/day/${prev.day}`} className="group">
             <span className="text-[#A1A1AA]">
               ← Week {prev.week} · Day {prev.day}
             </span>
@@ -104,7 +108,7 @@ export default async function DayPage({ params }: PageProps<"/academy/week/[week
           <span />
         )}
         {next && (
-          <Link href={`/week/${next.week}/day/${next.day}`} className="group text-right">
+          <Link href={`/zero-to-hero/week/${next.week}/day/${next.day}`} className="group text-right">
             <span className="text-[#A1A1AA]">
               Week {next.week} · Day {next.day} →
             </span>

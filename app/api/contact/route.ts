@@ -8,6 +8,12 @@ type ContactPayload = {
   projectType?: string;
   message?: string;
   website?: string;
+  // AI at Work waitlist (source: "ai-at-work")
+  source?: string;
+  role?: string;
+  companySize?: string;
+  schedule?: string;
+  task?: string;
 };
 
 function clean(value: unknown) {
@@ -30,6 +36,10 @@ export async function POST(request: Request) {
 
   if (website) {
     return NextResponse.json({ message: "Thanks for reaching out." });
+  }
+
+  if (clean(body.source) === "ai-at-work") {
+    return aiAtWorkWaitlist(body, { name, company, email });
   }
 
   if (!name || !email || !message) {
@@ -56,4 +66,40 @@ export async function POST(request: Request) {
   }
 
   return NextResponse.json({ message: "Inquiry sent." });
+}
+
+async function aiAtWorkWaitlist(
+  body: ContactPayload,
+  { name, company, email }: { name: string; company: string; email: string },
+) {
+  const task = clean(body.task);
+
+  if (!name || !email || !task) {
+    return NextResponse.json(
+      { error: "Name, email, and the task you want to automate are required." },
+      { status: 400 },
+    );
+  }
+
+  const subject = `AI at Work application: ${name}${company ? ` at ${company}` : ""}`;
+  const text = [
+    "Source: ai-at-work",
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Company: ${company || "-"}`,
+    `Company size: ${clean(body.companySize) || "-"}`,
+    `Role: ${clean(body.role) || "-"}`,
+    `Preferred schedule: ${clean(body.schedule) || "-"}`,
+    "",
+    "Task to automate:",
+    task,
+  ].join("\n");
+
+  const sent = await sendToInbox({ replyTo: email, subject, text });
+
+  if (!sent.ok) {
+    return NextResponse.json({ error: sent.error }, { status: sent.status });
+  }
+
+  return NextResponse.json({ message: "Application received." });
 }

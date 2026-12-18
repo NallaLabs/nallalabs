@@ -32,7 +32,7 @@ const leaders: Leader[] = [
 const facts = [
   { label: "Based", value: "Nairobi · Kisumu" },
   { label: "Practices", value: "Financial infrastructure, product + design, data + AI" },
-  { label: "Academy", value: "26-week Zero to Hero engineering" },
+  { label: "Academy", value: "Zero to Hero engineering · AI at Work" },
   { label: "Programmes", value: "Tech for Media 2026" },
   { label: "Philosophy", value: "Precision over speed" },
 ];

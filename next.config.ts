@@ -16,6 +16,13 @@ const nextConfig: NextConfig = {
         destination: "https://academy.nallalabs.xyz/:path*",
         permanent: true,
       },
+      // Zero to Hero moved from /week/... to /zero-to-hero/week/... when the academy became multi-course.
+      {
+        source: "/week/:path*",
+        has: academyHost,
+        destination: "/zero-to-hero/week/:path*",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
@@ -23,7 +30,8 @@ const nextConfig: NextConfig = {
       // beforeFiles so "/" on the academy host wins over the main site's app/page.tsx.
       beforeFiles: [
         { source: "/", has: academyHost, destination: "/academy" },
-        { source: "/week/:path*", has: academyHost, destination: "/academy/week/:path*" },
+        { source: "/zero-to-hero/:path*", has: academyHost, destination: "/academy/zero-to-hero/:path*" },
+        { source: "/ai-at-work/:path*", has: academyHost, destination: "/academy/ai-at-work/:path*" },
         { source: "/sitemap.xml", has: academyHost, destination: "/academy/sitemap.xml" },
         { source: "/robots.txt", has: academyHost, destination: "/academy/robots.txt" },
       ],
