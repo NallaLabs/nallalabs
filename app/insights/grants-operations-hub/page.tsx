@@ -350,6 +350,21 @@ export default function GrantsOperationsHubPage() {
             </div>
           </Section>
 
+          <div className="py-10 border-t border-[#E4E4E7]">
+            <h2 className="text-xl font-semibold text-[#0A0A0A]">Learn to build this</h2>
+            <p className="mt-2 text-[#52525B] leading-relaxed max-w-2xl">
+              This workspace is one of the systems we teach from in AI at Work, our six-session course for business
+              owners and managers. You build one automation on your own process, such as email intake, deadline
+              reminders or a weekly digest.
+            </p>
+            <a
+              href="https://academy.nallalabs.xyz/ai-at-work"
+              className="inline-block mt-5 bg-[#0A0A0A] text-[#FAFAFA] text-sm px-5 py-2.5 hover:bg-[#27272A] transition-colors"
+            >
+              See the AI at Work course
+            </a>
+          </div>
+
           <p className="py-10 border-t border-[#E4E4E7] text-xs text-[#A1A1AA] leading-relaxed">
             Anonymisation note: organisation names, personal names, domains, direct site paths, named funders and
             partners, exact client counts and dated rollout references have been removed or generalised. Platform and

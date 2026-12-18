@@ -1,5 +1,5 @@
 // Source: Curriculum/Zero-to-Hero-Curriculum-Blueprint.pdf (Blueprint + Daily plan, Sep 2026).
-// Lesson bodies live in content/academy/week-XX/day-N.md; this file is the course skeleton.
+// Lesson bodies live in content/academy/zero-to-hero/week-XX/day-N.md; this file is the course skeleton.
 
 export type Phase = {
   number: number;
